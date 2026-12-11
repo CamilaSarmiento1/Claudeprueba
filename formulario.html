@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario de contacto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      margin: 0;
+    }
+    form {
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      width: 100%;
+      max-width: 380px;
+    }
+    h1 { font-size: 1.3rem; margin-top: 0; }
+    label { display: block; margin: 14px 0 4px; font-weight: bold; }
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+    input:focus { outline: 2px solid #3b82f6; border-color: #3b82f6; }
+    small { color: #666; }
+    .botones { margin-top: 20px; display: flex; gap: 8px; }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button[type="submit"] { background: #3b82f6; color: #fff; }
+    button[type="reset"] { background: #e5e7eb; }
+    #resultado { margin-top: 16px; padding: 10px; background: #e6f7e9; border-radius: 4px; display: none; }
+  </style>
+</head>
+<body>
+  <form id="formulario">
+    <h1>Datos de contacto</h1>
+
+    <label for="primerNombre">Primer nombre</label>
+    <input type="text" id="primerNombre" name="primerNombre" required>
+
+    <label for="segundoNombre">Segundo nombre</label>
+    <input type="text" id="segundoNombre" name="segundoNombre">
+
+    <label for="telefono">Teléfono</label>
+    <input type="tel" id="telefono" name="telefono" required
+           pattern="[0-9]{7,10}" inputmode="numeric"
+           title="Ingrese entre 7 y 10 dígitos, solo números">
+    <small>Entre 7 y 10 dígitos, solo números.</small>
+
+    <div class="botones">
+      <button type="submit">Enviar</button>
+      <button type="reset">Limpiar</button>
+    </div>
+
+    <div id="resultado" role="status"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById('formulario');
+    const resultado = document.getElementById('resultado');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const d = new FormData(form);
+      resultado.textContent =
+        'Recibido: ' + d.get('primerNombre') +
+        (d.get('segundoNombre') ? ' ' + d.get('segundoNombre') : '') +
+        ' - Tel: ' + d.get('telefono');
+      resultado.style.display = 'block';
+    });
+
+    form.addEventListener('reset', function () {
+      resultado.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
