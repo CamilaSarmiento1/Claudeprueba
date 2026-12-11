@@ -63,6 +63,9 @@
            title="Ingrese entre 7 y 10 dígitos, solo números">
     <small>Entre 7 y 10 dígitos, solo números.</small>
 
+    <label for="direccion">Dirección</label>
+    <input type="text" id="direccion" name="direccion" required>
+
     <div class="botones">
       <button type="submit">Enviar</button>
       <button type="reset">Limpiar</button>
@@ -81,7 +84,8 @@
       resultado.textContent =
         'Recibido: ' + d.get('primerNombre') +
         (d.get('segundoNombre') ? ' ' + d.get('segundoNombre') : '') +
-        ' - Tel: ' + d.get('telefono');
+        ' - Tel: ' + d.get('telefono') +
+        ' - Dirección: ' + d.get('direccion');
       resultado.style.display = 'block';
     });
 
